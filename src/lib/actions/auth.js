@@ -1,0 +1,41 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { createClient } from "@/lib/supabase/server";
+import { signUpSchema } from "@/lib/validations/auth";
+import { FieldError } from "@base-ui/react";
+
+export async function signUp(prevData, formData) {
+  const name = String(formData.get("name") ?? "");
+  const email = String(formData.get("email") ?? "");
+
+  const result = signUpSchema.safeParse({
+    name,
+    email,
+    password: formData.get("password"),
+  });
+
+  if (!result.success) {
+    return {
+      fieldErrors: z.flattenError(result.error).fieldErrors,
+      name,
+      email,
+    };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.signUp({
+    email: result.data.email,
+    password: result.data.password,
+    options: { data: { name: result.data.name } },
+  });
+
+  if (error) {
+    return { error: error.message, name, email };
+  }
+
+  revalidatePath("/", "layout");
+  redirect("/");
+}
