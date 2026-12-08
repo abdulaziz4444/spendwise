@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import LogoutButton from "@/components/auth/LogoutButton";
 import Link from "next/link";
 
 export default async function HomePage() {
@@ -12,14 +13,24 @@ export default async function HomePage() {
         Supabase connection: {error ? "❌ Error" : "✅ Working"}
       </p>
       <p className="mt-2 text-gray-600">
-        Logged in: {data?.claims ? `yes, as ${data.claims.email}` : "No"}
+        Logged in:{""} 
+        {data?.claims ? `yes, as ${data.claims.user_metadata.name ?? data.claims.email}` : "No"}
       </p>
 
-      {!data?.claims && (
-        <Link href="/sign-up" className="mt-6 underline">
-        Create an account
-        </Link>
-      )}
+    {data?.claims ? (
+       <div className="mt-6">
+          <LogoutButton />
+        </div>
+    ) : (
+      <div className="mt-6 flex gap-4">
+          <Link href="/login" className="underline">
+            Log in
+          </Link>
+          <Link href="/sign-up" className="underline">
+            Create an account
+          </Link>
+        </div>
+    )}
     </main>
   );
 }
