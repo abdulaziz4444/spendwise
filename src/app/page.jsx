@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import Link from "next/link";
 
 export default async function HomePage() {
   const supabase = await createClient();
@@ -11,8 +12,14 @@ export default async function HomePage() {
         Supabase connection: {error ? "❌ Error" : "✅ Working"}
       </p>
       <p className="mt-2 text-gray-600">
-        Logged in: {data?.claims ? "Yes" : "No"}
+        Logged in: {data?.claims ? `yes, as ${data.claims.email}` : "No"}
       </p>
+
+      {!data?.claims && (
+        <Link href="/sign-up" className="mt-6 underline">
+        Create an account
+        </Link>
+      )}
     </main>
   );
 }
