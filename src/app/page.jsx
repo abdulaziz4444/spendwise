@@ -1,5 +1,4 @@
 import { createClient } from "@/lib/supabase/server";
-import LogoutButton from "@/components/auth/LogoutButton";
 import Link from "next/link";
 
 export default async function HomePage() {
@@ -19,7 +18,9 @@ export default async function HomePage() {
 
     {data?.claims ? (
        <div className="mt-6">
-          <LogoutButton />
+          <Link href="/dashboard" className="underline">
+            Go to dashboard
+          </Link>
         </div>
     ) : (
       <div className="mt-6 flex gap-4">

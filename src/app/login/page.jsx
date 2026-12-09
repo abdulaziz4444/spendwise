@@ -10,7 +10,7 @@ export default async function LoginPage() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
 
-  if (data?.claims) redirect("/");
+  if (data?.claims) redirect("/dashboard");
 
   return (
     <main className="flex flex-col min-h-screen items-center justify-center gap-4 p-8">
