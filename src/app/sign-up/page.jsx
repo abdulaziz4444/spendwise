@@ -10,7 +10,7 @@ export default async function SignUpPage() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
 
-  if (data?.claims) redirect("/");
+  if (data?.claims) redirect("/dashboard");
 
   return (
     <main className="flex min-h-screen items-center justify-center p-8">

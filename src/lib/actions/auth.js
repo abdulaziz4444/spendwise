@@ -37,7 +37,7 @@ export async function signUp(prevData, formData) {
   }
 
   revalidatePath("/", "layout");
-  redirect("/");
+  redirect("/dashboard");
 }
 
 export async function signIn(prevData, formData) {
@@ -65,7 +65,7 @@ export async function signIn(prevData, formData) {
   }
 
   revalidatePath("/", "layout");
-  redirect("/");
+  redirect("/dashboard");
 }
 
 export async function signOut() {

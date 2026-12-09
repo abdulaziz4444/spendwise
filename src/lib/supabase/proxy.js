@@ -25,8 +25,19 @@ export async function updateSession(request) {
     },
   );
 
-  // Do not add code between createServerClient and getClaims.
-  await supabase.auth.getClaims();
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims
+
+  const protectedPaths = ["/dashboard", "/settings" ]
+  const isProtected = protectedPaths.some((path) =>
+  request.nextUrl.pathname.startsWith(path)
+  )
+
+   if (!user && isProtected) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    return NextResponse.redirect(url);
+  }
 
   return supabaseResponse;
 }
