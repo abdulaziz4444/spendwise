@@ -9,7 +9,7 @@ export const metadata = {
 
 export default async function DashboardPage() {
   const user = await requireUser();
-  const name = user.user_metadata.name ?? user.email;
+  const name = user.user_metadata?.name ?? user.email;
 
   const supabase = await createClient();
   const { data: categories, error } = await supabase
@@ -44,8 +44,15 @@ export default async function DashboardPage() {
       </p>
 
       <p className="mt-2 text-sm text-gray-500">
-        Expenses recorded {expensesCount ?? 0}
+        Expenses recorded: {expensesCount ?? 0}
       </p>
+      
+       <Link
+        href="/expenses/new"
+        className="mt-4 inline-block rounded-md bg-black px-4 py-2 text-sm text-white"
+      >
+        + Add expense
+      </Link>
 
       <h2 className="mt-8 text-lg font-semibold">Categories</h2>
 

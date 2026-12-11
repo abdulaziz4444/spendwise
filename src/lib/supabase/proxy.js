@@ -28,7 +28,7 @@ export async function updateSession(request) {
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims
 
-  const protectedPaths = ["/dashboard", "/settings" ]
+  const protectedPaths = ["/dashboard", "/settings", "/expenses" ]
   const isProtected = protectedPaths.some((path) =>
   request.nextUrl.pathname.startsWith(path)
   )

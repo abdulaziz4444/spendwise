@@ -1,0 +1,49 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { requireUser } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import { expenseSchema } from "@/lib/validations/expense";
+
+export async function createExpense(prevState, formData) {
+  await requireUser();
+
+  const values = {
+    amount: String(formData.get("amount") ?? ""),
+    categoryId: String(formData.get("categoryId") ?? ""),
+    spentOn: String(formData.get("spentOn") ?? ""),
+    note: String(formData.get("note") ?? ""),
+  };
+
+  const result = expenseSchema.safeParse(values);
+
+  if (!result.success) {
+    return {
+      fieldErrors: z.flattenError(result.error).fieldErrors,
+      values,
+    };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.from("expenses").insert({
+    amount: result.data.amount,
+    category_id: result.data.categoryId || null,
+    spent_on: result.data.spentOn,
+    note: result.data.note || null,
+  });
+
+  if (error) {
+    console.error("createExpense failed:", error);
+
+    if (error.code === "42501" || error.code === "23503") {
+      return { error: "That category is no longer available.", values };
+    }
+
+    return { error: "Could not save the expense. Please try again.", values };
+  }
+
+  revalidatePath("/dashboard");
+  redirect("/dashboard");
+}
