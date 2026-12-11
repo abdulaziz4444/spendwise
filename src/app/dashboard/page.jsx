@@ -17,6 +17,10 @@ export default async function DashboardPage() {
     .select("id, name")
     .order("name");
 
+  const { count: expensesCount } = await supabase
+    .from("expenses")
+    .select("*", { count: "exact", head: true });
+
   return (
     <main className="max-w-4xl p-8 mx-auto">
       <div className="flex gap-6 items-center justify-between">
@@ -40,7 +44,7 @@ export default async function DashboardPage() {
       </p>
 
       <p className="mt-2 text-sm text-gray-500">
-        Your expenses will appear here soon.
+        Expenses recorded {expensesCount ?? 0}
       </p>
 
       <h2 className="mt-8 text-lg font-semibold">Categories</h2>
