@@ -2,13 +2,16 @@ import LogoutButton from "@/components/auth/LogoutButton";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
+import FlashMessage from "@/components/ui/FlashMessage";
 
 export const metadata = {
   title: "Dashboard",
 };
 
-export default async function DashboardPage() {
+export default async function DashboardPage({ searchParams }) {
   const user = await requireUser();
+  const { saved } = await searchParams;
+
   const name = user.user_metadata?.name ?? user.email;
 
   const supabase = await createClient();
@@ -34,7 +37,10 @@ export default async function DashboardPage() {
         </Link>
       </div>
 
+      {saved === "1" && <FlashMessage message="Expense Saved." />}
+
       <p className="mt-4 text-gray-600">Welcome, {name}.</p>
+
       <p className="mt-2 text-sm text-gray-500">
         Session expires:{" "}
         {new Intl.DateTimeFormat("en-GB", {
@@ -46,8 +52,8 @@ export default async function DashboardPage() {
       <p className="mt-2 text-sm text-gray-500">
         Expenses recorded: {expensesCount ?? 0}
       </p>
-      
-       <Link
+
+      <Link
         href="/expenses/new"
         className="mt-4 inline-block rounded-md bg-black px-4 py-2 text-sm text-white"
       >

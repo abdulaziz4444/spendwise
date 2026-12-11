@@ -45,5 +45,5 @@ export async function createExpense(prevState, formData) {
   }
 
   revalidatePath("/dashboard");
-  redirect("/dashboard");
+  redirect("/dashboard?saved=1");
 }
