@@ -1,3 +1,4 @@
+import DeleteExpenseButton from "@/components/expenses/DeleteExpenseButton";
 import { formatDate, formatMoney } from "@/lib/format";
 
 export default function ExpenseList({ expenses }) {
@@ -19,6 +20,9 @@ export default function ExpenseList({ expenses }) {
             <th className="px-4 py-2 font-medium">Category</th>
             <th className="px-4 py-2 font-medium">Note</th>
             <th className="px-4 py-2 text-right font-medium">Amount</th>
+            <th className="px-4 py-2">
+              <span className="sr-only">Actions</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -34,6 +38,9 @@ export default function ExpenseList({ expenses }) {
               <td className="px-4 py-2 text-right tabular-nums">
                 {formatMoney(expense.amount)}
               </td>
+              <td className="px-4 py-2 text-right">
+                <DeleteExpenseButton expenseId={expense.id} label={formatMoney(expense.amount)} />
+              </td>
             </tr>
           ))}
         </tbody>
@@ -45,6 +52,7 @@ export default function ExpenseList({ expenses }) {
             <td className="px-4 py-2 text-right tabular-nums">
               {formatMoney(total)}
             </td>
+            <td />
           </tr>
         </tfoot>
       </table>
