@@ -1,6 +1,8 @@
 import LogoutButton from "@/components/auth/LogoutButton";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
+import { getExpenses } from "@/lib/data/expenses";
+import ExpenseList from "@/components/expenses/ExpenseList";
 import Link from "next/link";
 import FlashMessage from "@/components/ui/FlashMessage";
 
@@ -23,6 +25,10 @@ export default async function DashboardPage({ searchParams }) {
   const { count: expensesCount } = await supabase
     .from("expenses")
     .select("*", { count: "exact", head: true });
+
+  const { expenses: recentExpenses, error: expensesError } = await getExpenses({
+    limit: 5,
+  });
 
   return (
     <main className="max-w-4xl p-8 mx-auto">
@@ -60,8 +66,21 @@ export default async function DashboardPage({ searchParams }) {
         + Add expense
       </Link>
 
-      <h2 className="mt-8 text-lg font-semibold">Categories</h2>
+      <div className="mt-8 flex items-center justify-between">
+        <h2 className="text-lg font-semibold">Recent expenses</h2>
+        <Link href="/expenses" className="text-sm underline">
+          View all
+        </Link>
+      </div>
 
+      {expensesError ? (
+        <p className="mt-2 text-sm text-red-600">{expensesError}</p>
+      ) : (
+        <ExpenseList expenses={recentExpenses} />
+      )}
+
+      <h2 className="mt-8 text-lg font-semibold">Categories</h2>
+      
       {error && (
         <p className="mt-2 text-sm text-red-600">Could not load categories.</p>
       )}
