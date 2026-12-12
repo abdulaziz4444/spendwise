@@ -47,3 +47,34 @@ export async function createExpense(prevState, formData) {
   revalidatePath("/dashboard");
   redirect("/dashboard?saved=1");
 }
+
+
+export async function deleteExpense(expenseId, prevState, formData) {
+  await requireUser();
+
+  const parsedId = z.uuid().safeParse(expenseId);
+
+  if (!parsedId.success) {
+    return { error: "Invalid expense." };
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("expenses")
+    .delete()
+    .eq("id", parsedId.data)
+    .select("id");
+
+  if (error) {
+    console.error("deleteExpense failed:", error);
+    return { error: "Could not delete. Please try again." };
+  }
+
+  if (data.length === 0) {
+    return { error: "Expense not found." };
+  }
+
+  revalidatePath("/expenses");
+  revalidatePath("/dashboard");
+  return { error: null };
+}
