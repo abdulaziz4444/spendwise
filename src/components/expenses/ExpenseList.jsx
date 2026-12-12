@@ -5,6 +5,11 @@ export default function ExpenseList({ expenses }) {
     return <p className="mt-2 text-sm text-gray-500">No expenses yet.</p>;
   }
 
+  const total = expenses.reduce(
+    (sum, expense) => sum + Number(expense.amount),
+    0,
+  );
+
   return (
     <div className="mt-2 overflow-x-auto rounded-md border">
       <table className="w-full text-sm">
@@ -32,6 +37,16 @@ export default function ExpenseList({ expenses }) {
             </tr>
           ))}
         </tbody>
+        <tfoot>
+          <tr>
+            <td className="px-4 py-2" colSpan={3}>
+              Total
+            </td>
+            <td className="px-4 py-2 text-right tabular-nums">
+              {formatMoney(total)}
+            </td>
+          </tr>
+        </tfoot>
       </table>
     </div>
   );

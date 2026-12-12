@@ -9,8 +9,12 @@ export const metadata = {
 
 export default async function ExpensesPage() {
   await requireUser();
-  const { expenses, error } = await getExpenses();
+  const today = new Date().toLocaleDateString("en-CA", {
+    timeZone: "Asia/Karachi",
+  });
+  const firstDayOfMonth = `${today.slice(0, 8)}01`;
 
+  const { expenses, error } = await getExpenses({ from: firstDayOfMonth });
   return (
     <main className="mx-auto max-w-4xl p-8">
       <div className="flex items-center justify-between">
