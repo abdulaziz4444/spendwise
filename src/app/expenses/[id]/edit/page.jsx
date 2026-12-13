@@ -5,6 +5,8 @@ import { requireUser } from "@/lib/auth";
 import { getExpenseById } from "@/lib/data/expenses";
 import { createClient } from "@/lib/supabase/server";
 import { formatMoney } from "@/lib/format";
+import { getReceiptUrl } from "@/lib/data/receipts";
+import ReceiptUpload from "@/components/expenses/ReceiptUpload";
 
 export async function generateMetadata({ params }) {
   const { id } = await params
@@ -17,7 +19,7 @@ export async function generateMetadata({ params }) {
 };
 
 export default async function EditExpensePage({ params }) {
-  await requireUser();
+  const user = await requireUser();
   const { id } = await params;
 
   const expense = await getExpenseById(id);
@@ -32,6 +34,7 @@ export default async function EditExpensePage({ params }) {
     .order("name");
 
   const updateThisExpense = updateExpense.bind(null, expense.id);
+    const receiptUrl = await getReceiptUrl(expense.receipt_path);
 
   return (
     <main className="mx-auto max-w-md p-8">
@@ -40,8 +43,31 @@ export default async function EditExpensePage({ params }) {
         action={updateThisExpense}
         categories={categories ?? []}
         expense={expense}
-        submitLabel="Save changes"
+              submitLabel="Save changes"
       />
+
+      <section className="mt-10 border-t pt-6">
+        <h2 className="text-lg font-semibold">Receipt</h2>
+
+        {receiptUrl ? (
+          <a
+            href={receiptUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 inline-block text-sm underline"
+          >
+            View receipt
+          </a>
+        ) : (
+          <p className="mt-2 text-sm text-gray-500">No receipt yet.</p>
+        )}
+
+        <ReceiptUpload
+          userId={user.sub}
+          expenseId={expense.id}
+          hasReceipt={Boolean(expense.receipt_path)}
+        />
+      </section>
     </main>
   );
 }
