@@ -77,15 +77,26 @@ export async function deleteExpense(expenseId, prevState, formData) {
     .from("expenses")
     .delete()
     .eq("id", parsedId.data)
-    .select("id");
+    .select("id, receipt_path");
 
   if (error) {
     console.error("deleteExpense failed:", error);
     return { error: "Could not delete. Please try again." };
   }
 
-  if (data.length === 0) {
+   if (data.length === 0) {
     return { error: "Expense not found." };
+  }
+
+  const receiptPath = data[0].receipt_path;
+  if (receiptPath) {
+    const { error: storageError } = await supabase.storage
+      .from("receipts")
+      .remove([receiptPath]);
+
+    if (storageError) {
+      console.error("Receipt cleanup failed:", storageError);
+    }
   }
 
   revalidatePath("/expenses");

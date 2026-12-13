@@ -36,7 +36,7 @@ export async function getExpenseById(id) {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("expenses")
-    .select("id, amount, category_id, spent_on, note")
+    .select("id, amount, category_id, spent_on, note, receipt_path")
     .eq("id", id)
     .maybeSingle();
 
