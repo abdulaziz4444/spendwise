@@ -1,5 +1,6 @@
 import "server-only";
 
+import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 
 export async function getExpenses({ limit = 50, from } = {}) {
@@ -24,4 +25,25 @@ export async function getExpenses({ limit = 50, from } = {}) {
   }
 
   return { expenses: data, error: null };
+}
+
+
+export async function getExpenseById(id) {
+  if (!z.uuid().safeParse(id).success) {
+    return null;
+  }
+
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("expenses")
+    .select("id, amount, category_id, spent_on, note")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("getExpenseById failed:", error);
+    return null;
+  }
+
+  return data;
 }

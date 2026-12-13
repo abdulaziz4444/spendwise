@@ -1,5 +1,6 @@
 import DeleteExpenseButton from "@/components/expenses/DeleteExpenseButton";
 import { formatDate, formatMoney } from "@/lib/format";
+import Link from "next/link";
 
 export default function ExpenseList({ expenses }) {
   if (expenses.length === 0) {
@@ -38,8 +39,16 @@ export default function ExpenseList({ expenses }) {
               <td className="px-4 py-2 text-right tabular-nums">
                 {formatMoney(expense.amount)}
               </td>
-              <td className="px-4 py-2 text-right">
-                <DeleteExpenseButton expenseId={expense.id} label={formatMoney(expense.amount)} />
+                          <td className="px-4 py-2 text-right">
+                <div className="flex items-center justify-end gap-3">
+                  <Link
+                    href={`/expenses/${expense.id}/edit`}
+                    className="text-sm hover:underline"
+                  >
+                    Edit
+                  </Link>
+                  <DeleteExpenseButton expenseId={expense.id} />
+                </div>
               </td>
             </tr>
           ))}

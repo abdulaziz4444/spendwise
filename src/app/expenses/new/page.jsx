@@ -1,4 +1,5 @@
 import ExpenseForm from "@/components/expenses/ExpenseForm";
+import { createExpense } from "@/lib/actions/expenses";
 import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,7 +23,11 @@ export default async function NewExpensePage() {
   return (
     <main className="mx-auto max-w-md p-8">
       <h1 className="mb-6 text-2xl font-bold">Add expense</h1>
-      <ExpenseForm categories={categories ?? []} today={today} />
+      <ExpenseForm
+        action={createExpense}
+        categories={categories ?? []}
+        today={today}
+      />{" "}
     </main>
   );
 }
