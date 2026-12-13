@@ -2,19 +2,26 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { createExpense } from "@/lib/actions/expenses";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 const initialState = {};
 
-export default function ExpenseForm({ categories, today }) {
-  const [state, formAction, isPending] = useActionState(
-    createExpense,
-    initialState
-  );
-  const values = state.values ?? {};
+export default function ExpenseForm({
+  action,
+  categories,
+  today,
+  expense,
+  submitLabel = "Save expense",
+}) {
+  const [state, formAction, isPending] = useActionState(action, initialState);
+  const values = state.values ?? {
+    amount: expense ? String(expense.amount) : "",
+    categoryId: expense?.category_id ?? "",
+    spentOn: expense?.spent_on ?? today,
+    note: expense?.note ?? "",
+  };
 
   return (
     <form action={formAction} noValidate className="space-y-4">
@@ -37,7 +44,7 @@ export default function ExpenseForm({ categories, today }) {
         <select
           id="categoryId"
           name="categoryId"
-          defaultValue={values.categoryId ?? ""}
+          defaultValue={values.categoryId}
           className="h-9 w-full rounded-md border px-3 text-sm"
         >
           <option value="">No category</option>
@@ -60,7 +67,7 @@ export default function ExpenseForm({ categories, today }) {
           id="spentOn"
           name="spentOn"
           type="date"
-          defaultValue={values.spentOn ?? today}
+          defaultValue={values.spentOn}
         />
         {state.fieldErrors?.spentOn && (
           <p className="text-sm text-red-600">{state.fieldErrors.spentOn[0]}</p>
@@ -85,9 +92,9 @@ export default function ExpenseForm({ categories, today }) {
 
       <div className="flex items-center gap-4">
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Saving..." : "Save expense"}
+          {isPending ? "Saving..." : submitLabel}
         </Button>
-        <Link href="/dashboard" className="text-sm underline">
+        <Link href="/expenses" className="text-sm underline">
           Cancel
         </Link>
       </div>
