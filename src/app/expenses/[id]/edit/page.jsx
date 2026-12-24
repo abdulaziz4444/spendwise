@@ -7,16 +7,18 @@ import { createClient } from "@/lib/supabase/server";
 import { formatMoney } from "@/lib/format";
 import { getReceiptUrl } from "@/lib/data/receipts";
 import ReceiptUpload from "@/components/expenses/ReceiptUpload";
+import RemoveReceiptButton from "@/components/expenses/RemoveReceiptButton";
 
 export async function generateMetadata({ params }) {
-  const { id } = await params
-  const expense = await getExpenseById(id)
+  const { id } = await params;
+  const expense = await getExpenseById(id);
 
   return {
-        title: expense ? `Edit ${formatMoney(expense.amount)}` : "Expense not found",
-
-  }
-};
+    title: expense
+      ? `Edit ${formatMoney(expense.amount)}`
+      : "Expense not found",
+  };
+}
 
 export default async function EditExpensePage({ params }) {
   const user = await requireUser();
@@ -34,7 +36,7 @@ export default async function EditExpensePage({ params }) {
     .order("name");
 
   const updateThisExpense = updateExpense.bind(null, expense.id);
-    const receiptUrl = await getReceiptUrl(expense.receipt_path);
+  const receiptUrl = await getReceiptUrl(expense.receipt_path);
 
   return (
     <main className="mx-auto max-w-md p-8">
@@ -43,7 +45,7 @@ export default async function EditExpensePage({ params }) {
         action={updateThisExpense}
         categories={categories ?? []}
         expense={expense}
-              submitLabel="Save changes"
+        submitLabel="Save changes"
       />
 
       <section className="mt-10 border-t pt-6">
@@ -58,7 +60,11 @@ export default async function EditExpensePage({ params }) {
           >
             View receipt
           </a>
-        ) : (
+        ) : null}
+
+        {receiptUrl && <RemoveReceiptButton expenseId={expense.id} />}
+
+        {receiptUrl ? null : (
           <p className="mt-2 text-sm text-gray-500">No receipt yet.</p>
         )}
 

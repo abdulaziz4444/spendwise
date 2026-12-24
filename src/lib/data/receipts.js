@@ -19,3 +19,4 @@ export async function getReceiptUrl(path) {
 
   return data.signedUrl;
 }
+

@@ -8,7 +8,9 @@ export async function getExpenses({ limit = 50, from } = {}) {
 
   let query = supabase
     .from("expenses")
-    .select("id, amount, spent_on, note, category:categories(name)")
+    .select(
+      "id, amount, spent_on, note, receipt_path, category:categories(name)",
+    )
     .order("spent_on", { ascending: false })
     .order("created_at", { ascending: false })
     .limit(limit);
@@ -26,7 +28,6 @@ export async function getExpenses({ limit = 50, from } = {}) {
 
   return { expenses: data, error: null };
 }
-
 
 export async function getExpenseById(id) {
   if (!z.uuid().safeParse(id).success) {

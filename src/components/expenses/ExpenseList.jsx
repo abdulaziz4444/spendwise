@@ -35,11 +35,18 @@ export default function ExpenseList({ expenses }) {
                   <span className="text-gray-400">Uncategorized</span>
                 )}
               </td>
-              <td className="px-4 py-2 text-gray-600">{expense.note ?? "—"}</td>
+              <td className="px-4 py-2 text-gray-600">
+                {expense.note ?? "—"}
+                {expense.receipt_path && (
+                  <span className="ml-2" title="Has receipt">
+                    📎
+                  </span>
+                )}
+              </td>
               <td className="px-4 py-2 text-right tabular-nums">
                 {formatMoney(expense.amount)}
               </td>
-                          <td className="px-4 py-2 text-right">
+              <td className="px-4 py-2 text-right">
                 <div className="flex items-center justify-end gap-3">
                   <Link
                     href={`/expenses/${expense.id}/edit`}
