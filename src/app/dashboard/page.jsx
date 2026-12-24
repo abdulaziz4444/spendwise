@@ -3,6 +3,8 @@ import { requireUser } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getExpenses } from "@/lib/data/expenses";
 import ExpenseList from "@/components/expenses/ExpenseList";
+import MonthSummary from "@/components/dashboard/MonthSummary";
+import { getMonthSummary } from "@/lib/data/summary";
 import Link from "next/link";
 import FlashMessage from "@/components/ui/FlashMessage";
 
@@ -26,9 +28,10 @@ export default async function DashboardPage({ searchParams }) {
     .from("expenses")
     .select("*", { count: "exact", head: true });
 
-  const { expenses: recentExpenses, error: expensesError } = await getExpenses({
-    limit: 5,
-  });
+    const { expenses: recentExpenses, error: expensesError } =
+    await getExpenses({ limit: 5 });
+
+  const summary = await getMonthSummary();
 
   return (
     <main className="max-w-4xl p-8 mx-auto">
@@ -47,6 +50,16 @@ export default async function DashboardPage({ searchParams }) {
 
       <p className="mt-4 text-gray-600">Welcome, {name}.</p>
 
+      {summary.error ? (
+        <p className="mt-4 text-sm text-red-600">{summary.error}</p>
+      ) : (
+        <MonthSummary
+          rows={summary.rows}
+          total={summary.total}
+          count={summary.count}
+          from={summary.from}
+        />
+      )}
       <p className="mt-2 text-sm text-gray-500">
         Session expires:{" "}
         {new Intl.DateTimeFormat("en-GB", {
