@@ -9,7 +9,7 @@ export default function MonthSummary({ rows, total, count, from }) {
 
   return (
     <section className="mt-6">
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-3">
         <div className="rounded-md border p-4">
           <p className="text-sm text-gray-500">Spent in {monthLabel}</p>
           <p className="mt-1 text-2xl font-bold tabular-nums">
@@ -19,6 +19,13 @@ export default function MonthSummary({ rows, total, count, from }) {
         <div className="rounded-md border p-4">
           <p className="text-sm text-gray-500">Expenses this month</p>
           <p className="mt-1 text-2xl font-bold tabular-nums">{count}</p>
+        </div>
+
+        <div className="rounded-md border p-4">
+          <p className="text-sm text-gray-500">Average per expense</p>
+          <p className="mt-1 text-2xl font-bold tabular-nums">
+            {formatMoney(count > 0 ? total / count : 0)}
+          </p>
         </div>
       </div>
 
@@ -31,7 +38,8 @@ export default function MonthSummary({ rows, total, count, from }) {
       ) : (
         <ul className="mt-3 space-y-3">
           {rows.map((row) => {
-            const percent = total > 0 ? Math.round((row.total / total) * 100) : 0;
+            const percent =
+              total > 0 ? Math.round((row.total / total) * 100) : 0;
 
             return (
               <li key={row.categoryName}>
