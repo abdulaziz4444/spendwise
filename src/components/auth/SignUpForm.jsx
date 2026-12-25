@@ -75,6 +75,12 @@ export default function SignUpForm() {
 
           {state.error && <p className="text-sm text-red-600">{state.error}</p>}
 
+          {state.message && (
+            <p className="rounded-md bg-green-50 p-3 text-sm text-green-700">
+              {state.message}
+            </p>
+          )}
+
           <Button type="submit" className="w-full" disabled={isPending}>
             {isPending ? "Creating account..." : "Sign up"}
           </Button>
