@@ -23,14 +23,14 @@ export default function FlashMessage({ message, duration = 4000 }) {
     <div
       role="status"
       aria-live="polite"
-      className="mt-4 flex items-center justify-between rounded-md bg-green-100 p-3 text-sm text-green-800"
+      className="mt-4 flex items-center justify-between rounded-md bg-secondary p-3 text-sm font-medium text-primary"
     >
       <span>{message}</span>
       <button
         type="button"
         onClick={() => setVisible(false)}
         aria-label="Dismiss message"
-        className="ml-4 rounded px-2 text-green-800 hover:bg-green-200"
+        className="ml-4 rounded px-2 hover:bg-foreground/10"
       >
         ×
       </button>

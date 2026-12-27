@@ -21,8 +21,8 @@ export default async function NewExpensePage() {
   });
 
   return (
-    <main className="mx-auto max-w-md p-8">
-      <h1 className="mb-6 text-2xl font-bold">Add expense</h1>
+    <main className="mx-auto w-full max-w-lg px-5 py-8 sm:py-12">
+      <h1 className="mb-8 text-3xl font-bold tracking-tight">Add expense</h1>
       <ExpenseForm
         action={createExpense}
         categories={categories ?? []}

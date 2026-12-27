@@ -27,7 +27,7 @@ export default function RemoveReceiptButton({ expenseId }) {
       type="button"
       onClick={handleClick}
       disabled={isRemoving}
-      className="ml-4 text-sm text-red-600 hover:underline disabled:opacity-50"
+      className="ml-4 text-sm text-destructive hover:underline disabled:opacity-50"
     >
       {isRemoving ? "Removing..." : "Remove receipt"}
     </button>

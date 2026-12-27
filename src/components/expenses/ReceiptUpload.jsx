@@ -58,7 +58,7 @@ export default function ReceiptUpload({ userId, expenseId, hasReceipt }) {
 
   return (
     <div className="mt-3 space-y-2">
-      <label className="inline-block cursor-pointer rounded-md border px-4 py-2 text-sm hover:bg-gray-50">
+      <label className="inline-block cursor-pointer rounded-md border border-input px-4 py-2 text-sm font-medium hover:bg-muted has-focus-visible:border-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/50">
         {isUploading
           ? "Uploading..."
           : hasReceipt
@@ -72,8 +72,8 @@ export default function ReceiptUpload({ userId, expenseId, hasReceipt }) {
           className="sr-only"
         />
       </label>
-      <p className="text-xs text-gray-500">JPG, PNG or WebP, up to 5 MB.</p>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      <p className="text-xs text-muted-foreground">JPG, PNG or WebP, up to 5 MB.</p>
+      {error && <p className="text-sm text-destructive">{error}</p>}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import SignUpForm from "@/components/auth/SignUpForm";
+import AuthShell from "@/components/layout/AuthShell";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 
@@ -13,8 +14,8 @@ export default async function SignUpPage() {
   if (data?.claims) redirect("/dashboard");
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-8">
+    <AuthShell>
       <SignUpForm />
-    </main>
+    </AuthShell>
   );
 }

@@ -6,13 +6,6 @@ import { signIn } from "@/lib/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 
 const initialState = {};
 
@@ -20,24 +13,23 @@ export default function LoginForm() {
   const [state, formAction, isPending] = useActionState(signIn, initialState);
 
   return (
-    <Card className="w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>Log in</CardTitle>
-        <CardDescription>Welcome back to Spendwise.</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form action={formAction} noValidate className="space-y-4">
+    <div>
+      <h1 className="text-3xl font-bold tracking-tight">Log in</h1>
+      <p className="mt-2 text-muted-foreground">Welcome back to Spendwise.</p>
+
+        <form action={formAction} noValidate className="mt-8 space-y-5">
           <div className="space-y-2">
             <Label htmlFor="email">Email</Label>
             <Input
               id="email"
+              aria-invalid={Boolean(state.fieldErrors?.email)}
               name="email"
               type="email"
               autoComplete="email"
               defaultValue={state.email}
             />
             {state.fieldErrors?.email && (
-              <p className="text-sm text-red-600">{state.fieldErrors.email[0]}</p>
+              <p className="text-sm text-destructive">{state.fieldErrors.email[0]}</p>
             )}
           </div>
 
@@ -45,31 +37,31 @@ export default function LoginForm() {
             <Label htmlFor="password">Password</Label>
             <Input
               id="password"
+              aria-invalid={Boolean(state.fieldErrors?.password)}
               name="password"
               type="password"
               autoComplete="current-password"
             />
             {state.fieldErrors?.password && (
-              <p className="text-sm text-red-600">
+              <p className="text-sm text-destructive">
                 {state.fieldErrors.password[0]}
               </p>
             )}
           </div>
 
-          {state.error && <p className="text-sm text-red-600">{state.error}</p>}
+          {state.error && <p className="text-sm text-destructive">{state.error}</p>}
 
-          <Button type="submit" className="w-full" disabled={isPending}>
+          <Button type="submit" size="lg" className="w-full" disabled={isPending}>
             {isPending ? "Logging in..." : "Log in"}
           </Button>
         </form>
 
-        <p className="mt-4 text-center text-sm text-gray-600">
+        <p className="mt-6 text-sm text-muted-foreground">
           No account yet?{" "}
-          <Link href="/sign-up" className="underline">
+          <Link href="/sign-up" className="font-semibold text-primary underline underline-offset-4">
             Sign up
           </Link>
         </p>
-      </CardContent>
-    </Card>
+    </div>
   );
 }

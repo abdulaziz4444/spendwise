@@ -23,12 +23,12 @@ export default function DeleteExpenseButton({ expenseId,label }) {
       <button
         type="submit"
         disabled={isPending}
-        className="text-sm text-red-600 hover:underline disabled:opacity-50"
+        className="text-sm text-destructive hover:underline disabled:opacity-50"
       >
         {isPending ? "Deleting..." : "Delete"}
       </button>
       {state.error && (
-        <p className="mt-1 text-xs text-red-600">{state.error}</p>
+        <p className="mt-1 text-xs text-destructive">{state.error}</p>
       )}
     </form>
   );

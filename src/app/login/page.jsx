@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import LoginForm from "@/components/auth/LoginForm";
+import AuthShell from "@/components/layout/AuthShell";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata = {
@@ -14,15 +15,14 @@ export default async function LoginPage({ searchParams }) {
   if (data?.claims) redirect("/dashboard");
 
   return (
-    <main className="flex flex-col min-h-screen items-center justify-center gap-4 p-8">
-      <p className="text-sm text-gray-500">
-        {new Intl.DateTimeFormat("en-GB", { dateStyle: "full" }).format(
-          new Date(),
-        )}
-      </p>
-      <div className="w-full max-w-sm space-y-4">
+    <AuthShell
+      footer={new Intl.DateTimeFormat("en-GB", { dateStyle: "full" }).format(
+        new Date(),
+      )}
+    >
+      <div className="space-y-8">
         {loginError === "confirm" && (
-          <p className="rounded-md bg-red-50 p-3 text-sm text-red-700">
+          <p className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
             We couldn&apos;t finish signing you in from that link. If you opened
             it in a different browser or device, your email may still be
             confirmed: try logging in below.
@@ -30,6 +30,6 @@ export default async function LoginPage({ searchParams }) {
         )}
         <LoginForm />
       </div>
-    </main>
+    </AuthShell>
   );
 }

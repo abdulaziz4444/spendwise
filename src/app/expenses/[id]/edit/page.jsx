@@ -39,8 +39,8 @@ export default async function EditExpensePage({ params }) {
   const receiptUrl = await getReceiptUrl(expense.receipt_path);
 
   return (
-    <main className="mx-auto max-w-md p-8">
-      <h1 className="mb-6 text-2xl font-bold">Edit expense</h1>
+    <main className="mx-auto w-full max-w-lg px-5 py-8 sm:py-12">
+      <h1 className="mb-8 text-3xl font-bold tracking-tight">Edit expense</h1>
       <ExpenseForm
         action={updateThisExpense}
         categories={categories ?? []}
@@ -56,7 +56,7 @@ export default async function EditExpensePage({ params }) {
             href={receiptUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-block text-sm underline"
+            className="mt-3 inline-block text-sm font-semibold text-primary underline underline-offset-4"
           >
             View receipt
           </a>
@@ -65,7 +65,7 @@ export default async function EditExpensePage({ params }) {
         {receiptUrl && <RemoveReceiptButton expenseId={expense.id} />}
 
         {receiptUrl ? null : (
-          <p className="mt-2 text-sm text-gray-500">No receipt yet.</p>
+          <p className="mt-2 text-sm text-muted-foreground">No receipt yet.</p>
         )}
 
         <ReceiptUpload
