@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { signUpSchema, signInSchema } from "@/lib/validations/auth";
-import { FieldError } from "@base-ui/react";
+import { getSiteUrl } from "@/lib/site-url";
 
 export async function signUp(prevData, formData) {
   const name = String(formData.get("name") ?? "");
@@ -31,8 +31,7 @@ export async function signUp(prevData, formData) {
     password: result.data.password,
     options: {
       data: { name: result.data.name },
-      emailRedirectTo: `${process.env.SITE_URL}/auth/confirm`,
-    },
+      emailRedirectTo: `${getSiteUrl()}/auth/confirm`,    },
   });
 
   if (error) {
